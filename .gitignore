@@ -1,0 +1,26 @@
+# Unreal Engine generated files
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/*/Developers/
+*_BuiltData.uasset
+
+# IDE settings and generated project files
+.idea/
+.vs/
+.vscode/
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.VC.db
+*.VC.opendb
+*.xcodeproj/
+*.xcworkspace/
+*.code-workspace
+
+# Operating system files
+.DS_Store
+Thumbs.db
