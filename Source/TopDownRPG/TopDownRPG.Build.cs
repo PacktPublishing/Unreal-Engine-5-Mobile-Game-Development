@@ -12,7 +12,11 @@ public class TopDownRPG : ModuleRules
 			"Core",
 			"CoreUObject",
 			"Engine",
+			"DeveloperSettings",
 			"Mover",
+			"GameplayAbilities",
+			"GameplayTags",
+			"GameplayTasks",
 			"InputCore",
 			"EnhancedInput",
 			"AIModule",
@@ -24,8 +28,8 @@ public class TopDownRPG : ModuleRules
 			"Slate"
 		});
 
-		PrivateDependencyModuleNames.AddRange(new string[] { });
-
+		PrivateDependencyModuleNames.AddRange(new string[] { "UMG", "Slate", "SlateCore", "MoviePlayer" });
+		
 		PublicIncludePaths.AddRange(new string[] {
 			"TopDownRPG",
 			"TopDownRPG/Variant_Strategy",

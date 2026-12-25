@@ -1,6 +1,7 @@
 ﻿// Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "TopDownRPGMoverPawn.h"
+#include "TopDownRPGPlayerState.h"
 #include "Backends/MoverStandaloneLiaison.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -77,6 +78,39 @@ void ATopDownRPGMoverPawn::UpdateAnimationAcceleration(const FMoverSyncState& Sy
 FVector ATopDownRPGMoverPawn::GetVelocity() const
 {
 	return Mover->GetVelocity();
+}
+
+UAbilitySystemComponent* ATopDownRPGMoverPawn::GetAbilitySystemComponent() const
+{
+	const ATopDownRPGPlayerState* State = GetPlayerState<ATopDownRPGPlayerState>();
+	return State ? State->GetAbilitySystemComponent() : nullptr;
+}
+
+void ATopDownRPGMoverPawn::PossessedBy(AController* NewController)
+{
+	Super::PossessedBy(NewController);
+	if (ATopDownRPGPlayerState* State = GetPlayerState<ATopDownRPGPlayerState>())
+	{
+		State->InitAbilityAvatar(this);
+	}
+}
+
+void ATopDownRPGMoverPawn::UnPossessed()
+{
+	if (ATopDownRPGPlayerState* State = GetPlayerState<ATopDownRPGPlayerState>())
+	{
+		State->ClearAbilityAvatar(this);
+	}
+	Super::UnPossessed();
+}
+
+void ATopDownRPGMoverPawn::OnRep_PlayerState()
+{
+	Super::OnRep_PlayerState();
+	if (ATopDownRPGPlayerState* State = GetPlayerState<ATopDownRPGPlayerState>())
+	{
+		State->InitAbilityAvatar(this);
+	}
 }
 
 FTopDownRPGAnimationData ATopDownRPGMoverPawn::GetAnimationData_Implementation() const

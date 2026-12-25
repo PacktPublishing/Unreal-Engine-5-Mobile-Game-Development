@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "AbilitySystemInterface.h"
 #include "GameFramework/Character.h"
 #include "TopDownRPGAnimationDataProvider.h"
 #include "TopDownRPGCharacter.generated.h"
@@ -14,7 +15,8 @@ class USpringArmComponent;
  *  A controllable top-down perspective character
  */
 UCLASS(abstract)
-class ATopDownRPGCharacter : public ACharacter, public ITopDownRPGAnimationDataProvider
+class ATopDownRPGCharacter : public ACharacter, public ITopDownRPGAnimationDataProvider,
+	public IAbilitySystemInterface
 {
 	GENERATED_BODY()
 
@@ -32,6 +34,11 @@ public:
 
 	/** Constructor */
 	ATopDownRPGCharacter();
+
+	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
+	virtual void PossessedBy(AController* NewController) override;
+	virtual void UnPossessed() override;
+	virtual void OnRep_PlayerState() override;
 
 	virtual FTopDownRPGAnimationData GetAnimationData_Implementation() const override;
 

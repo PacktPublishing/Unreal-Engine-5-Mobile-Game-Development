@@ -1,6 +1,7 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "TopDownRPGCharacter.h"
+#include "TopDownRPGPlayerState.h"
 #include "UObject/ConstructorHelpers.h"
 #include "Camera/CameraComponent.h"
 #include "Components/DecalComponent.h"
@@ -45,6 +46,39 @@ ATopDownRPGCharacter::ATopDownRPGCharacter()
 	// Activate ticking in order to update the cursor every frame.
 	PrimaryActorTick.bCanEverTick = true;
 	PrimaryActorTick.bStartWithTickEnabled = true;
+}
+
+UAbilitySystemComponent* ATopDownRPGCharacter::GetAbilitySystemComponent() const
+{
+	const ATopDownRPGPlayerState* State = GetPlayerState<ATopDownRPGPlayerState>();
+	return State ? State->GetAbilitySystemComponent() : nullptr;
+}
+
+void ATopDownRPGCharacter::PossessedBy(AController* NewController)
+{
+	Super::PossessedBy(NewController);
+	if (ATopDownRPGPlayerState* State = GetPlayerState<ATopDownRPGPlayerState>())
+	{
+		State->InitAbilityAvatar(this);
+	}
+}
+
+void ATopDownRPGCharacter::UnPossessed()
+{
+	if (ATopDownRPGPlayerState* State = GetPlayerState<ATopDownRPGPlayerState>())
+	{
+		State->ClearAbilityAvatar(this);
+	}
+	Super::UnPossessed();
+}
+
+void ATopDownRPGCharacter::OnRep_PlayerState()
+{
+	Super::OnRep_PlayerState();
+	if (ATopDownRPGPlayerState* State = GetPlayerState<ATopDownRPGPlayerState>())
+	{
+		State->InitAbilityAvatar(this);
+	}
 }
 
 FTopDownRPGAnimationData ATopDownRPGCharacter::GetAnimationData_Implementation() const

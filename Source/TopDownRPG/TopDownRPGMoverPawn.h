@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "AbilitySystemInterface.h"
 #include "GameFramework/Pawn.h"
 #include "MoverSimulationTypes.h"
 #include "TopDownRPGAnimationDataProvider.h"
@@ -18,12 +19,18 @@ class USpringArmComponent;
 
 UCLASS(BlueprintType, Blueprintable)
 class TOPDOWNRPG_API ATopDownRPGMoverPawn : public APawn, public IMoverInputProducerInterface,
-	public ITopDownRPGAnimationDataProvider
+	public ITopDownRPGAnimationDataProvider,
+	public IAbilitySystemInterface
 {
 	GENERATED_BODY()
 
 public:
 	ATopDownRPGMoverPawn();
+
+	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
+	virtual void PossessedBy(AController* NewController) override;
+	virtual void UnPossessed() override;
+	virtual void OnRep_PlayerState() override;
 
 	virtual FVector GetVelocity() const override;
 	virtual FTopDownRPGAnimationData GetAnimationData_Implementation() const override;
